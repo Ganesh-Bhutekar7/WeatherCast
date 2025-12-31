@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>@ViewData["Title"] - WeatherCast</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="icon" type="image/x-icon" href="~/WeatherLogo.png" />
+
+    <link rel="stylesheet" type="text/css" href="/css/Layout.css" />
+
+    <style>
+       
+    </style>
+</head>
+<body>
+    <div id="app-loader">
+        <div class="loader-content">
+            <div class="weather-icon-animate">
+                <i class="fa-solid fa-cloud-bolt"></i>
+            </div>
+            <div class="loader-text">WeatherCast</div>
+            <div class="shimmer-bar"></div>
+        </div>
+    </div>
+    <aside class="sidebar">
+        <div class="sidebar-brand"><i class="fa-solid fa-wind"></i>WeatherCast</div>
+        <nav>
+            <a href="/" class="nav-item-custom active"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="/Weather/About" class="nav-item-custom"><i class="fa-solid fa-address-card"></i> About</a>
+            <a href="/Weather/Contact" class="nav-item-custom"><i class="fa-solid fa-address-book"></i> Contact</a>
+            <a href="https://linktr.ee/GaneshBhutekar" class="nav-item-custom"><i class="fa-solid fa-globe"></i> Project</a>
+        </nav>
+        <div class="mt-auto p-3 bg-light rounded-4">
+            <small class="text-muted d-block">Build By</small>
+            <strong class="text-primary">Ganesh Bhutekar</strong>
+        </div>
+    </aside>
+
+    <div class="content-wrapper">
+        <header class="mobile-header">
+            <div class="fw-bold fs-5"><i class="fa-solid fa-wind text-primary me-2"></i>WeatherCast</div>
+            <div class="avatar-circle" style="width:32px; height:32px; background:#ddd; border-radius:50%"></div>
+        </header>
+
+        <main class="main-body">
+            @RenderBody()
+        </main>
+
+        <footer class="enterprise-footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="fw-bold mb-3">WeatherCast - .NET Core </h5>
+                        <p class="text-muted small">Leading the world in precision atmospheric data and real-time forecasting for international trade and logistics.</p>
+                    </div>
+                    <div class="col-md-3">
+                        <h6 class="fw-bold">Company</h6>
+                        <ul class="list-unstyled small text-muted">
+                            <li><a href="/Home/Privacy">Privacy Policy</a></li>
+                            <li><a href="/Home/Privacy">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 text-md-end">
+                        <div class="d-flex gap-3 justify-content-md-end">
+                            <a href="https://www.linkedin.com/in/ganesh-r-bhutekar-750217279/" class="fa-brands fa-linkedin fs-5"></a>
+                            <a href="https://github.com/Ganesh-Bhutekar7" class="fa-brands fa-github fs-5"></a>
+                            <a href="https://www.instagram.com/mr.ganesh.bhutekar_3" class="fa-brands fa-instagram fs-5"></a>
+                            <a href="https://api.whatsapp.com/send?phone=917666009670" class="fa-brands fa-whatsappfs-5"></a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <nav class="mobile-bottom-nav">
+            <a href="/" class="active"><i class="fa-solid fa-house"></i></a>
+            <a href="/Weather/About" class="active"><i class="fa-solid fa-address-card"></i></a>
+            <a href="/Weather/Contact" class="active"><i class="fa-solid fa-address-book"></i> </a>
+            <a href="https://linktr.ee/GaneshBhutekar" class="active"><i class="fa-solid fa-globe"></i> </a>
+        </nav>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Smoothly hide loader when page is fully loaded
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('app-loader');
+            loader.classList.add('fade-out');
+            setTimeout(() => {
+                loader.style.display = 'none';
+            }, 600);
+        });
+
+        // Optional: Show loader on form submits or link clicks
+        $(document).on('submit', 'form', function() {
+            $('#app-loader').removeClass('fade-out').show();
+        });
+    </script>
+   
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

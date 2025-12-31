@@ -1,0 +1,152 @@
+﻿:root {
+    --wifi-lost: #64748B;
+    --signal-pulse: rgba(0, 97, 255, 0.2);
+}
+
+.network-viewport {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #f8fafc 0%, #f1f5f9 100%);
+    padding: 20px;
+}
+
+.network-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 60px;
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 40px 100px -20px rgba(0,0,0,0.05);
+    animation: scaleIn 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* --- SIGNAL ANIMATION --- */
+.signal-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.signal-icon {
+    font-size: 60px;
+    color: var(--wifi-lost);
+    z-index: 2;
+    animation: wifiShake 3s infinite;
+}
+
+.pulse-ring {
+    position: absolute;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    animation: ripple 2s infinite;
+    opacity: 0;
+}
+
+/* --- DIAGNOSTIC LIST --- */
+.diagnostic-box {
+    background: #F8FAFC;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #475569;
+}
+
+    .check-item i {
+        width: 20px;
+        color: var(--primary);
+    }
+
+/* --- RECOVERY BUTTON --- */
+.btn-retry {
+    background: var(--primary);
+    color: white !important;
+    padding: 18px 50px;
+    border-radius: 100px;
+    font-weight: 800;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+    .btn-retry:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px var(--signal-pulse);
+    }
+
+/* --- ANIMATIONS --- */
+@@keyframes ripple {
+    0% {
+        width: 60px;
+        height: 60px;
+        opacity: 0.8;
+    }
+
+    100% {
+        width: 140px;
+        height: 140px;
+        opacity: 0;
+    }
+}
+
+@@keyframes wifiShake {
+    0%, 90%, 100% {
+        transform: rotate(0);
+    }
+
+    92% {
+        transform: rotate(-10deg);
+    }
+
+    95% {
+        transform: rotate(10deg);
+    }
+
+    98% {
+        transform: rotate(-5deg);
+    }
+}
+
+@@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@@media (max-width: 576px) {
+    .network-card {
+        padding: 40px 20px;
+        border-radius: 24px;
+    }
+
+    .diagnostic-box {
+        padding: 15px;
+    }
+}

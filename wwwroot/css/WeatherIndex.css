@@ -1,0 +1,50 @@
+﻿.search-group {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+    .search-group input {
+        border: none;
+        padding: 10px 15px;
+        outline: none;
+        flex: 1;
+    }
+
+.card-insight {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.metric-pill {
+    background: #F8FAFC;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #F1F5F9;
+}
+
+.temp-hero {
+    font-size: 5rem;
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+@@media (max-width: 576px) {
+    .temp-hero {
+        font-size: 3.5rem;
+    }
+}

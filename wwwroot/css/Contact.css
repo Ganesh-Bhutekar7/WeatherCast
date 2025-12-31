@@ -1,0 +1,206 @@
+﻿/* --- CONTACT PAGE ARCHITECTURE --- */
+.contact-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Modern Dark Header */
+.contact-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: #0f172a;
+    border-radius: 32px;
+    color: #f8fafc;
+    margin-bottom: 40px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+}
+
+    .contact-header h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        margin-bottom: 10px;
+    }
+
+.contact-subtitle {
+    color: #94a3b8;
+    font-size: 1.1rem;
+}
+
+/* Section Headings */
+.contact-section {
+    margin-bottom: 40px;
+}
+
+    .contact-section h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+/* Developer Info Card */
+.developer-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+    /* Subtle gradient accent for developer card */
+    .developer-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 6px;
+        height: 100%;
+        background: linear-gradient(to bottom, #0061ff, #60a5fa);
+    }
+
+    .developer-card h3 {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin-bottom: 5px;
+    }
+
+    .developer-card .role {
+        font-weight: 700;
+        color: #3b82f6;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1.5px;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .developer-card .description {
+        line-height: 1.8;
+        color: #64748b;
+        font-size: 1.05rem;
+        margin: 0;
+    }
+
+/* Social Grid Links */
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.social-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    text-decoration: none !important;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+    .social-card i {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+    }
+
+    .social-card span {
+        font-weight: 700;
+        color: #1e293b;
+        font-size: 0.95rem;
+    }
+
+/* Brand-specific hover colors */
+.linkedin:hover {
+    border-color: #0077b5;
+    background: #f0f7ff;
+    transform: translateY(-8px);
+}
+
+.linkedin i {
+    color: #0077b5;
+}
+
+.github:hover {
+    border-color: #333;
+    background: #f3f4f6;
+    transform: translateY(-8px);
+}
+
+.github i {
+    color: #333;
+}
+
+.email:hover {
+    border-color: #ea4335;
+    background: #fef2f2;
+    transform: translateY(-8px);
+}
+
+.email i {
+    color: #ea4335;
+}
+
+.twitter:hover {
+    border-color: #1da1f2;
+    background: #eff6ff;
+    transform: translateY(-8px);
+}
+
+.twitter i {
+    color: #1da1f2;
+}
+
+/* Footer */
+.contact-footer {
+    text-align: center;
+    padding: 40px 0;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .contact-header {
+        padding: 40px 15px;
+        border-radius: 20px;
+    }
+
+    .developer-card {
+        padding: 30px 20px;
+    }
+
+    .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .social-grid {
+        grid-template-columns: 1fr;
+    }
+}

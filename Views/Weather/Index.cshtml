@@ -1,0 +1,68 @@
+﻿@using WeatherCast.DTOs
+@model WeatherSearchViewModel
+@{
+    var weather = ViewBag.Weather as WeatherDetailsDto;
+}
+
+<link rel="stylesheet" type="text/css" href="/css/WeatherIndex.css" />
+
+<style>
+  
+</style>
+
+<div class="mb-5">
+    <h3 style="font-weight: 800;">Weather Results</h3>
+    
+    <form asp-action="Index" method="post" class="search-group mt-4">
+        <input asp-for="City" placeholder="Search city code..." autocomplete="off" />
+        <button type="submit" class="btn btn-primary px-4 rounded-3">Serach</button>
+    </form>
+</div>
+
+@if (weather != null)
+{
+    <div class="card-insight mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle">Station: Verified</span>
+                    <span class="text-muted small">@DateTime.Now.ToString("HH:mm") UTC</span>
+                </div>
+                <h1 class="display-5 fw-bold mb-0">@weather.City, @weather.Country</h1>
+                <div class="temp-hero">@Math.Round(weather.Temperature)°C</div>
+                <p class="text-muted fs-5">@weather.MainCondition — @weather.Description</p>
+            </div>
+            <div class="col-md-5 text-center">
+                <img src="@($"https://openweathermap.org/img/wn/{weather.Icon}@4x.png")" style="width:120px;" />
+
+            </div>
+        </div>
+
+        <div class="metric-grid mt-4">
+            <div class="metric-pill">
+                <i class="fa-solid fa-droplet text-primary mb-2"></i>
+                <div class="text-muted small fw-bold">HUMIDITY</div>
+                <div class="fs-5 fw-bold">@weather.Humidity%</div>
+            </div>
+            <div class="metric-pill">
+                <i class="fa-solid fa-wind text-primary mb-2"></i>
+                <div class="text-muted small fw-bold">WIND</div>
+                <div class="fs-5 fw-bold">@weather.WindSpeed <small>m/s</small></div>
+            </div>
+            <div class="metric-pill">
+                <i class="fa-solid fa-compress text-primary mb-2"></i>
+                <div class="text-muted small fw-bold">FEELS</div>
+                <div class="fs-5 fw-bold">@weather.FeelsLike°C</div>
+            </div>
+            <div class="metric-pill">
+                <i class="fa-solid fa-cloud-rain text-primary mb-2"></i>
+                <div class="text-muted small fw-bold">PRECIP</div>
+                <div class="fs-5 fw-bold">@(weather.IsRaining ? weather.RainLast1Hour + "mm" : "0.0")</div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,38 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Coordinate Not Found";
+    Layout = null;
+}
+
+<link rel="stylesheet" type="text/css" href="/css/NotFound.css" />
+
+
+<div class="notfound-viewport">
+    <div class="notfound-card">
+        <div class="radar-container">
+            <div class="radar-sweep"></div>
+            <div class="radar-ping"></div>
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                <i class="fa-solid fa-crosshairs text-muted opacity-25" style="font-size: 40px;"></i>
+            </div>
+        </div>
+
+        <div class="glitch-404">404</div>
+        <h2 class="fw-bold mb-3">Coordinate Lost in Orbit</h2>
+        <p class="text-muted mb-4 fs-5">
+            The page you are looking for has drifted outside our tracking range.
+            <br><span class="status-text">SIGNAL_STATUS: UNREACHABLE</span>
+        </p>
+
+        <div class="d-flex flex-column align-items-center gap-3">
+            <a asp-controller="Weather" asp-action="Index" class="btn-portal">
+                <i class="fa-solid fa-house-signal"></i> Re-center Dashboard
+            </a>
+            <a href="javascript:history.back()" class="text-primary fw-bold text-decoration-none small">
+                <i class="fa-solid fa-arrow-left me-2"></i> Return to Previous Station
+            </a>
+        </div>
+
+      
+    </div>
+</div>
